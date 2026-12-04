@@ -36,12 +36,13 @@ For my project I have decided to create a "Mood Garden" which will allow me to e
 
 The current Processing sketch is in `DearData100_pde.pde` at the repository root. It loads the waiting dataset from `data/waits.csv`.
 
-The sketch displays one garden per activity in a two-column grid. Each row in the CSV creates a `WaitFlower` in its activity's garden:
+The sketch displays seven square gardens, one per activity, in rows of three, three and one. Hovering over a garden smoothly zooms in and centres the view on it. Moving the cursor outside the garden returns to the overview. The mouse wheel scrolls through the gardens. Each row in the CSV creates a `WaitFlower` in its activity's garden:
 
 - The date and time control its position in the garden.
 - The petal colour represents the place type.
 - The number of petals represents the wait duration.
 - The stem colour represents the activity during the wait.
+- The number of leaves represents the starting mood, from zero to five.
 - The centre colour and expression represent the outcome.
 
 Methods that return values include `dateToKey()`, `timeToMinutes()`, `petalsFromDuration()`, and the colour methods in the `WaitFlower` class.
@@ -76,4 +77,23 @@ Methods that return values include `dateToKey()`, `timeToMinutes()`, `petalsFrom
 - Current Data: 72/100
 
 ### Week 7:
-- Current Data: 90/100
+- Split the main garden into separate gardens for each activity
+- Used a for loop to arrange the gardens in two columns
+- Gave each activity a different stem colour
+- Kept the flowers in the original ArrayList and used camel case for variable names
+- Current Data: 89/100
+
+### Week 8:
+- Added leaves to represent the mood at the start of each wait
+- Used one leaf per starting mood point, from zero to five
+- Changed the gardens into squares and arranged them in rows of three, three and one
+- Added scrolling to view the lower gardens
+- Current Data: 89/100
+
+### Week 9:
+- Added hover zoom to centre the view on a garden when the cursor moves over it
+- Added a smooth transition back to the overview when the cursor leaves
+- Tested the camera behaviour across all seven gardens
+- Added the final 11 recorded waits and checked the CSV data
+- Completed the dataset with 100 observations
+- Current Data: 100/100
