@@ -11,6 +11,11 @@ float gardenWidth;
 float gardenHeight;
 float scrollY = 0;
 float contentHeight;
+int activeGarden = -1;
+float cameraZoom = 1;
+float cameraX = 0;
+float cameraY = 0;
+boolean returningToOverview = false;
 
 void setup() {
   size(1100, 750);
@@ -45,12 +50,15 @@ void setup() {
 
 void draw() {
   background(240);
+  updateCamera();
   pushMatrix();
+  translate(cameraX, cameraY);
+  scale(cameraZoom);
   translate(0, -scrollY);
   for (int i = 0; i < activities.size(); i++) {
     String activity = activities.get(i);
-    float left = (width - gardenColumns * gardenWidth - (gardenColumns - 1) * gardenGap) / 2 + (i % gardenColumns) * (gardenWidth + gardenGap);
-    float top = gardenGap + (i / gardenColumns) * (gardenHeight + gardenGap);
+    float left = gardenLeft(i);
+    float top = gardenTop(i);
 
     pushMatrix();
     translate(left, top);
@@ -61,9 +69,75 @@ void draw() {
 }
 
 void mouseWheel(processing.event.MouseEvent event) {
+  activeGarden = -1;
+  returningToOverview = true;
   scrollY = constrain(scrollY + event.getCount() * 40, 0, max(0, contentHeight - height));
 }
 
+float gardenLeft(int index) {
+  float gridWidth = gardenColumns * gardenWidth + (gardenColumns - 1) * gardenGap;
+  return (width - gridWidth) / 2 + (index % gardenColumns) * (gardenWidth + gardenGap);
+}
+
+float gardenTop(int index) {
+  return gardenGap + (index / gardenColumns) * (gardenHeight + gardenGap);
+}
+
+boolean isOverGarden(int index, float zoom, float offsetX, float offsetY) {
+  float left = offsetX + gardenLeft(index) * zoom;
+  float top = offsetY + (gardenTop(index) - scrollY) * zoom;
+  return mouseX >= left && mouseX <= left + gardenWidth * zoom
+    && mouseY >= top && mouseY <= top + gardenHeight * zoom;
+}
+
+void updateCamera() {
+  boolean pointerInside = mouseX >= 0 && mouseX < width && mouseY >= 0 && mouseY < height;
+  boolean pointerMoved = mouseX != pmouseX || mouseY != pmouseY;
+
+  if (activeGarden >= 0) {
+    // Keep the hover stable while the garden moves towards the cursor.
+    boolean overGarden = isOverGarden(activeGarden, cameraZoom, cameraX, cameraY);
+    boolean overStartingPosition = cameraZoom < 2.19 && isOverGarden(activeGarden, 1, 0, 0);
+    if (!pointerInside || (pointerMoved && !overGarden && !overStartingPosition)) {
+      activeGarden = -1;
+      returningToOverview = true;
+    }
+  } else if (!returningToOverview && pointerInside) {
+    for (int i = 0; i < activities.size(); i++) {
+      if (isOverGarden(i, cameraZoom, cameraX, cameraY)) {
+        activeGarden = i;
+        break;
+      }
+    }
+  }
+
+  float targetZoom = 1;
+  float targetX = 0;
+  float targetY = 0;
+  if (activeGarden >= 0) {
+    targetZoom = 2.2;
+    targetX = width / 2.0 - (gardenLeft(activeGarden) + gardenWidth / 2) * targetZoom;
+    targetY = height / 2.0 - (gardenTop(activeGarden) - scrollY + gardenHeight / 2) * targetZoom;
+  }
+
+  cameraZoom = lerp(cameraZoom, targetZoom, 0.15);
+  cameraX = lerp(cameraX, targetX, 0.15);
+  cameraY = lerp(cameraY, targetY, 0.15);
+
+  if (returningToOverview && abs(cameraZoom - 1) < 0.001
+      && abs(cameraX) < 0.1 && abs(cameraY) < 0.1) {
+    cameraZoom = 1;
+    cameraX = 0;
+    cameraY = 0;
+    returningToOverview = false;
+  }
+
+}
+
+void mouseExited() {
+  activeGarden = -1;
+  returningToOverview = true;
+}
 void drawGarden(String activity) {
   noStroke();
   fill(250);
