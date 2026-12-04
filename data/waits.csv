@@ -88,3 +88,14 @@ date,time,place_type,wait_for,duration_minutes,mood_start,mood_end,outcome,activ
 2026-11-11,11:30,library,tech_booth,9,3,2,succeeded,checking_phone
 2026-11-11,16:40,station,train,17,2,1,missed,checking_phone
 2026-11-12,08:11,bus_stop,bus,7,3,3,succeeded,listening_music
+2026-11-12,12:10,cafeteria,lunch_line,13,3,2,succeeded,checking_phone
+2026-11-12,15:25,library,study_group,11,4,4,succeeded,reading
+2026-11-13,08:07,station,train,14,2,1,missed,checking_phone
+2026-11-13,13:55,school,lab_start,6,4,3,succeeded,standing
+2026-11-13,18:40,takeaway,food_order,12,3,3,succeeded,talking
+2026-11-14,10:40,supermarket,checkout,7,3,3,succeeded,standing
+2026-11-14,13:45,cafe,friend,13,4,5,succeeded,talking
+2026-11-14,19:15,restaurant,table,16,3,4,succeeded,chatting
+2026-11-15,11:20,cafe,friend,11,4,5,succeeded,reading
+2026-11-15,15:30,home,delivery,23,2,1,quit,watching_tv
+2026-11-16,08:13,station,train,11,3,2,succeeded,listening_music
