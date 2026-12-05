@@ -14,6 +14,7 @@ class WaitFlower {
   float y;
   float flowerRadius = 13;
   float stemLength = 48;
+  int leafFallStart = -1;
 
   WaitFlower(TableRow row) {
     date = row.getString("date");
@@ -34,6 +35,7 @@ class WaitFlower {
   }
 
   void display() {
+    updateLeafFall(isHovered());
     pushMatrix();
     translate(x, y);
     scale(flowerScale);
@@ -46,6 +48,28 @@ class WaitFlower {
     popMatrix();
   }
 
+  boolean isHovered() {
+    int gardenIndex = activities.indexOf(activity);
+    float localX = ((mouseX - cameraX) / cameraZoom - gardenLeft(gardenIndex) - x) / flowerScale;
+    float localY = ((mouseY - cameraY) / cameraZoom + scrollY - gardenTop(gardenIndex) - y) / flowerScale;
+    return mouseX >= 0 && mouseX < width && mouseY >= 0 && mouseY < height
+      && localX >= -34 && localX <= 34 && localY >= -34 && localY <= stemLength;
+  }
+
+  void updateLeafFall(boolean hovered) {
+    if (!hovered) {
+      leafFallStart = -1;
+    } else if (leafFallStart < 0) {
+      leafFallStart = millis();
+    }
+  }
+
+  float leafFallTime(int leafIndex) {
+    if (leafFallStart < 0) {
+      return 0;
+    }
+    return constrain((millis() - leafFallStart - leafIndex * 100) / 1000.0, 0, 1.7);
+  }
   void drawStem() {
     stroke(activityColour(activity));
     strokeWeight(3);
@@ -62,8 +86,13 @@ class WaitFlower {
       float side = (i % 2 == 0) ? -1 : 1;
 
       pushMatrix();
-      translate(0, leafY);
-      rotate(side * PI / 6);
+      float fallTime = leafFallTime(i);
+      float drift = side * (12 * fallTime + 5 * sin(fallTime * 4));
+      float drop = 45 * fallTime * fallTime;
+      fill(96, 175, 90, 255 * (1 - constrain(fallTime - 0.7, 0, 1)));
+
+      translate(drift, leafY + drop);
+      rotate(side * (PI / 6 + fallTime * 2));
       ellipse(side * 7, 0, 14, 6);
       popMatrix();
     }
