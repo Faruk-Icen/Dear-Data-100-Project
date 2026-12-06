@@ -48,6 +48,19 @@ class WaitFlower {
     popMatrix();
   }
 
+  String[] infoLines() {
+    return new String[] {
+      "Date: " + date,
+      "Time: " + time,
+      "Place: " + placeType.replace('_', ' '),
+      "Waiting for: " + waitFor.replace('_', ' '),
+      "Duration: " + durationMinutes + " minutes",
+      "Mood start: " + moodStart + " / 5",
+      "Mood end: " + moodEnd + " / 5",
+      "Outcome: " + outcome,
+      "Activity: " + activity.replace('_', ' ')
+    };
+  }
   boolean isHovered() {
     int gardenIndex = activities.indexOf(activity);
     float localX = ((mouseX - cameraX) / cameraZoom - gardenLeft(gardenIndex) - x) / flowerScale;
