@@ -16,6 +16,8 @@ float cameraZoom = 1;
 float cameraX = 0;
 float cameraY = 0;
 boolean returningToOverview = false;
+boolean infoMode = false;
+boolean infoKeyDown = false;
 
 void setup() {
   size(1100, 750);
@@ -66,8 +68,86 @@ void draw() {
     popMatrix();
   }
   popMatrix();
+  drawInfoOverlay();
 }
 
+void keyPressed() {
+  if ((key == 'i' || key == 'I') && !infoKeyDown) {
+    infoMode = !infoMode;
+    infoKeyDown = true;
+  }
+}
+
+void keyReleased() {
+  if (key == 'i' || key == 'I') {
+    infoKeyDown = false;
+  }
+}
+
+WaitFlower hoveredFlower() {
+  WaitFlower closest = null;
+  float closestDistance = Float.MAX_VALUE;
+  for (WaitFlower flower : flowers) {
+    if (flower.isHovered()) {
+      int index = activities.indexOf(flower.activity);
+      float screenX = cameraX + (gardenLeft(index) + flower.x) * cameraZoom;
+      float screenY = cameraY + (gardenTop(index) + flower.y - scrollY) * cameraZoom;
+      float distance = dist(mouseX, mouseY, screenX, screenY);
+      if (distance < closestDistance) {
+        closest = flower;
+        closestDistance = distance;
+      }
+    }
+  }
+  return closest;
+}
+
+void drawInfoOverlay() {
+  pushStyle();
+  textSize(13);
+  textAlign(LEFT, BASELINE);
+  noStroke();
+  fill(240, 245);
+  rect(10, height - 31, 245, 23, 5);
+  fill(45);
+  text(infoMode ? "Info mode ON  |  I to turn off" : "I to turn on flower info", 18, height - 15);
+
+  if (infoMode) {
+    WaitFlower flower = hoveredFlower();
+    if (flower != null) {
+      drawInfoBubble(flower);
+    }
+  }
+  popStyle();
+}
+
+void drawInfoBubble(WaitFlower flower) {
+  String[] lines = flower.infoLines();
+  textSize(15);
+  float bubbleWidth = 240;
+  for (String line : lines) {
+    bubbleWidth = max(bubbleWidth, textWidth(line) + 32);
+  }
+  float bubbleHeight = lines.length * 23 + 24;
+  float bubbleX = constrain(mouseX + 20, 10, width - bubbleWidth - 10);
+  boolean above = mouseY >= bubbleHeight + 28;
+  float bubbleY = above ? mouseY - bubbleHeight - 18 : mouseY + 18;
+  bubbleY = constrain(bubbleY, 10, height - bubbleHeight - 10);
+  float tailX = constrain(mouseX, bubbleX + 16, bubbleX + bubbleWidth - 16);
+  float tailY = above ? bubbleY + bubbleHeight : bubbleY;
+
+  noStroke();
+  fill(0, 30);
+  rect(bubbleX + 3, bubbleY + 4, bubbleWidth, bubbleHeight, 12);
+  fill(255);
+  triangle(tailX - 10, tailY, mouseX, mouseY, tailX + 10, tailY);
+  rect(bubbleX, bubbleY, bubbleWidth, bubbleHeight, 12);
+  fill(35);
+  textAlign(LEFT, BASELINE);
+  for (int i = 0; i < lines.length; i++) {
+    text(lines[i], bubbleX + 16, bubbleY + 25 + i * 23);
+  }
+}
 void mouseWheel(processing.event.MouseEvent event) {
   activeGarden = -1;
   returningToOverview = true;
@@ -95,7 +175,6 @@ void updateCamera() {
   boolean pointerMoved = mouseX != pmouseX || mouseY != pmouseY;
 
   if (activeGarden >= 0) {
-    // Keep the hover stable while the garden moves towards the cursor.
     boolean overGarden = isOverGarden(activeGarden, cameraZoom, cameraX, cameraY);
     boolean overStartingPosition = cameraZoom < 2.19 && isOverGarden(activeGarden, 1, 0, 0);
     if (!pointerInside || (pointerMoved && !overGarden && !overStartingPosition)) {
