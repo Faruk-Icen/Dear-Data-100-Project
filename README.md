@@ -97,3 +97,9 @@ Methods that return values include `dateToKey()`, `timeToMinutes()`, `petalsFrom
 - Added the final 11 recorded waits and checked the CSV data
 - Completed the dataset with 100 observations
 - Current Data: 100/100
+
+### Week 10:
+- Added a tool tip / info mode to display data
+- Leaves falling to display mood end
+- Final Testing complete
+- Current Data: 100/100
