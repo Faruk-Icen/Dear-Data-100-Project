@@ -47,6 +47,31 @@ The sketch displays seven square gardens, one per activity, in rows of three, th
 
 Methods that return values include `dateToKey()`, `timeToMinutes()`, `petalsFromDuration()`, and the colour methods in the `WaitFlower` class.
 
+## How I used SCAMPER
+
+Throughout the development of my Mood Garden project, I applied different aspects of the SCAMPER model to creatively represent my data and improve the user experience.
+
+### Substitute
+I substituted traditional graphs and charts with flowers, using their petals, stems, leaves and facial expressions to represent different data parameters.
+
+### Combine
+I combined multiple data parameters into a single flower, allowing the user to visualise the duration, location, mood, activity and outcome of a wait simultaneously.
+
+### Adapt
+I adapted the natural characteristics of flowers to represent my data. For example, the number of petals represents the duration of a wait, while leaves and falling leaves are used to represent mood.
+
+### Modify
+I modified my original design from one large garden into seven separate gardens based on the activities I performed while waiting. I also introduced scrolling, hover zoom and smooth transitions to improve navigation.
+
+### Put to Another Use
+I repurposed flowers and gardens as a method of data visualisation rather than using them purely for decorative purposes. This allowed me to represent numerical and emotional data in a more creative way.
+
+### Eliminate
+I reduced visual clutter by separating the flowers into different gardens and introducing a tooltip and information mode. This allows the user to access additional information without overcrowding the main visualisation.
+
+### Reverse
+I reversed the traditional perception of waiting as wasted time by turning it into an opportunity to collect meaningful data and explore patterns in my behaviour, activities and mood.
+
 ## Log
 ### Week 1:
 - Created a Repository
